@@ -13,6 +13,7 @@ import { measureElement as measureVirtualElement, useVirtualizer } from "@tansta
 import { estimateStreamItemHeight } from "./web-virtualization";
 import type { StreamRenderInput, StreamStrategy, StreamViewportHandle } from "./strategy";
 import { createStreamStrategy } from "./strategy";
+import { resolveNavJumpTarget } from "./nav-rail-model";
 
 interface CreateWebStreamStrategyInput {
   isMobileBreakpoint: boolean;
@@ -110,6 +111,8 @@ function WebStreamViewport(props: StreamRenderInput & { isMobileBreakpoint: bool
   } = props;
   const scrollContainerRef = useRef<HTMLElement | null>(null);
   const contentRef = useRef<HTMLElement | null>(null);
+  const segmentsRef = useRef(segments);
+  segmentsRef.current = segments;
   const handleScrollContainerRef = useCallback((node: HTMLElement | null) => {
     scrollContainerRef.current = node;
   }, []);
@@ -481,6 +484,26 @@ function WebStreamViewport(props: StreamRenderInput & { isMobileBreakpoint: bool
         }
         scheduleStickToBottom();
       },
+      scrollToMessage: (messageId: string) => {
+        const scrollContainer = scrollContainerRef.current;
+        if (!scrollContainer) {
+          return;
+        }
+        const target = resolveNavJumpTarget(segmentsRef.current, messageId);
+        if (!target) {
+          return;
+        }
+        cancelPendingStickToBottom();
+        setFollowOutput(false);
+        if (target.type === "virtualized") {
+          rowVirtualizer.scrollToIndex(target.index, { align: "start" });
+          return;
+        }
+        const row = scrollContainer.querySelector(`[data-messageid="${CSS.escape(messageId)}"]`);
+        // The wrapper is display:contents (no box) — scroll its first child.
+        const box = row?.firstElementChild ?? row;
+        box?.scrollIntoView({ block: "start" });
+      },
     };
     viewportRef.current = handle;
     return () => {
@@ -489,7 +512,13 @@ function WebStreamViewport(props: StreamRenderInput & { isMobileBreakpoint: bool
       }
       cancelPendingStickToBottom();
     };
-  }, [cancelPendingStickToBottom, forceStickToBottom, scheduleStickToBottom, viewportRef]);
+  }, [
+    cancelPendingStickToBottom,
+    forceStickToBottom,
+    rowVirtualizer,
+    scheduleStickToBottom,
+    viewportRef,
+  ]);
 
   const contentContainerStyle = useMemo((): CSSProperties => {
     return {

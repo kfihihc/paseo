@@ -209,6 +209,8 @@ function NativeStreamViewport(props: StreamRenderInput & { strategy: StreamStrat
         bottomAnchorController.prepareForStickyViewportChange();
         markNativeViewportSettling();
       },
+      // v1: conversation nav rail is web-only; see docs/superpowers/specs/2026-07-02-conversation-nav-rail-design.md
+      scrollToMessage: () => {},
     };
     viewportRef.current = handle;
     return () => {

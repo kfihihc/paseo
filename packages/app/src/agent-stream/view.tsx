@@ -98,6 +98,8 @@ import type { WorkspaceDraftTabSetup, WorkspaceTabTarget } from "@/stores/worksp
 import { toErrorMessage } from "@/utils/error-messages";
 import { useWorkspaceDraftSubmissionStore } from "@/stores/workspace-draft-submission-store";
 
+const userMessageDataCarrierStyle = { display: "contents" } satisfies React.CSSProperties;
+
 function renderLiveAuxiliaryNode(input: {
   pendingPermissions: ReactNode;
   turnFooter: ReactNode;
@@ -580,7 +582,7 @@ const AgentStreamViewComponent = forwardRef<AgentStreamViewHandle, AgentStreamVi
 
     const renderUserMessageItem = useCallback(
       (layoutItem: StreamLayoutItem, item: Extract<StreamItem, { kind: "user_message" }>) => {
-        return (
+        const message = (
           <UserMessage
             serverId={resolvedServerId}
             agentId={agentId}
@@ -594,6 +596,14 @@ const AgentStreamViewComponent = forwardRef<AgentStreamViewHandle, AgentStreamVi
             isFirstInGroup={layoutItem.isFirstInUserGroup}
             isLastInGroup={layoutItem.isLastInUserGroup}
           />
+        );
+        if (!isWeb) {
+          return message;
+        }
+        return (
+          <div data-messageid={item.id} style={userMessageDataCarrierStyle}>
+            {message}
+          </div>
         );
       },
       [agent.capabilities, agentId, client, resolvedServerId],
