@@ -45,7 +45,7 @@
 
 Context: `StreamRenderSegments` is defined in `packages/app/src/agent-stream/model.ts:12-16` as `{ historyVirtualized: StreamItem[]; historyMounted: StreamItem[]; liveHead: StreamItem[] }`. Stream order is historyVirtualized (oldest) → historyMounted → liveHead (newest). User messages are `{ kind: "user_message"; id: string; text: string; timestamp: Date; ... }` (`packages/app/src/types/stream.ts`).
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 ```ts
 // packages/app/src/agent-stream/nav-rail-model.test.ts
@@ -142,12 +142,12 @@ describe("resolveActiveNavEntryId", () => {
 });
 ```
 
-- [ ] **Step 2: Run the test to verify it fails**
+- [x] **Step 2: Run the test to verify it fails**
 
 Run: `cd packages/app && npx vitest run src/agent-stream/nav-rail-model.test.ts --bail=1`
 Expected: FAIL — cannot resolve `./nav-rail-model`.
 
-- [ ] **Step 3: Write the implementation**
+- [x] **Step 3: Write the implementation**
 
 ```ts
 // packages/app/src/agent-stream/nav-rail-model.ts
@@ -211,12 +211,12 @@ export function resolveActiveNavEntryId(
 }
 ```
 
-- [ ] **Step 4: Run the test to verify it passes**
+- [x] **Step 4: Run the test to verify it passes**
 
 Run: `cd packages/app && npx vitest run src/agent-stream/nav-rail-model.test.ts --bail=1`
 Expected: PASS (7 tests).
 
-- [ ] **Step 5: Typecheck, lint, format, commit**
+- [x] **Step 5: Typecheck, lint, format, commit**
 
 ```bash
 npm run typecheck && npm run lint
@@ -235,7 +235,7 @@ git commit -m "feat(app): add nav rail model helpers"
 - Modify: `packages/app/src/agent-stream/strategy-web.tsx` (viewport component starts ~line 95; handle effect ~line 471)
 - Modify: `packages/app/src/agent-stream/strategy-native.tsx` (find the `useEffect` that assigns `viewportRef.current = { scrollToBottom..., prepareForViewportChange... }`)
 
-- [ ] **Step 1: Extend the interface** in `strategy.ts`:
+- [x] **Step 1: Extend the interface** in `strategy.ts`:
 
 ```ts
 export interface StreamViewportHandle {
@@ -245,12 +245,12 @@ export interface StreamViewportHandle {
 }
 ```
 
-- [ ] **Step 2: Run typecheck to see both strategies fail**
+- [x] **Step 2: Run typecheck to see both strategies fail**
 
 Run: `npm run typecheck`
 Expected: FAIL — `strategy-web.tsx` and `strategy-native.tsx` handles are missing `scrollToMessage`.
 
-- [ ] **Step 3: Implement in `strategy-web.tsx`**
+- [x] **Step 3: Implement in `strategy-web.tsx`**
 
 3a. Import the resolver at the top of the file:
 
@@ -292,7 +292,7 @@ scrollToMessage: (messageId: string) => {
 
 Add `rowVirtualizer` to that effect's dependency array (the tanstack virtualizer instance is referentially stable, so this does not churn the handle).
 
-- [ ] **Step 4: Stub in `strategy-native.tsx`**
+- [x] **Step 4: Stub in `strategy-native.tsx`**
 
 In the effect that assigns `viewportRef.current`, add:
 
@@ -301,7 +301,7 @@ In the effect that assigns `viewportRef.current`, add:
 scrollToMessage: () => {},
 ```
 
-- [ ] **Step 5: Tag user message rows in `view.tsx`**
+- [x] **Step 5: Tag user message rows in `view.tsx`**
 
 In `renderUserMessageItem` (~line 581), wrap the returned `<UserMessage />` in a web-only `data-messageid` carrier. `isWeb` is already imported in this file. A plain `div` with `display: contents` adds no layout box:
 
@@ -336,7 +336,7 @@ const renderUserMessageItem = useCallback(
 );
 ```
 
-- [ ] **Step 6: Typecheck, lint, commit**
+- [x] **Step 6: Typecheck, lint, commit**
 
 ```bash
 npm run typecheck && npm run lint
@@ -353,7 +353,7 @@ git commit -m "feat(app): add scrollToMessage to stream viewport handle"
 
 - Modify: `packages/app/src/agent-stream/view.tsx` (~lines 223, 546, 904)
 
-- [ ] **Step 1: Extend the public handle** (~line 223):
+- [x] **Step 1: Extend the public handle** (~line 223):
 
 ```ts
 export interface AgentStreamViewHandle {
@@ -371,7 +371,7 @@ scrollToMessage(messageId: string) {
 },
 ```
 
-- [ ] **Step 2: Derive entries and the jump callback.** Near the `scrollToBottom` callback (~line 559). `renderModel` is the same value already passed to `streamRenderStrategy.render` at ~line 887:
+- [x] **Step 2: Derive entries and the jump callback.** Near the `scrollToBottom` callback (~line 559). `renderModel` is the same value already passed to `streamRenderStrategy.render` at ~line 887:
 
 ```ts
 const navRailEntries = useMemo(
@@ -385,13 +385,13 @@ const handleNavRailJump = useCallback((messageId: string) => {
 
 Imports: `collectNavRailEntries` from `./nav-rail-model`, `ConversationNavRail` from `./conversation-nav-rail`.
 
-- [ ] **Step 3: Mount the rail** inside the root container `View`, after the scroll-to-bottom block (~line 922):
+- [x] **Step 3: Mount the rail** inside the root container `View`, after the scroll-to-bottom block (~line 922):
 
 ```tsx
 <ConversationNavRail entries={navRailEntries} onJumpToMessage={handleNavRailJump} />
 ```
 
-- [ ] **Step 4: Create the base component** so native compiles (Task 4 adds the web file):
+- [x] **Step 4: Create the base component** so native compiles (Task 4 adds the web file):
 
 ```tsx
 // packages/app/src/agent-stream/conversation-nav-rail.tsx
@@ -409,7 +409,7 @@ export function ConversationNavRail(_props: ConversationNavRailProps): null {
 }
 ```
 
-- [ ] **Step 5: Typecheck, lint, commit**
+- [x] **Step 5: Typecheck, lint, commit**
 
 ```bash
 npm run typecheck && npm run lint
@@ -435,7 +435,7 @@ Key decisions locked in the spec:
 - Active tick: computed from a scroll listener on this pane's scroll container (found by parent-scoped query — NOT `document.querySelector`, which would hit the wrong pane in split view).
 - Popover: absolutely positioned to the left of the rail, scrollable, click jumps and closes.
 
-- [ ] **Step 1: Write the component**
+- [x] **Step 1: Write the component**
 
 ```tsx
 // packages/app/src/agent-stream/conversation-nav-rail.web.tsx
@@ -664,12 +664,12 @@ const styles = StyleSheet.create((theme) => ({
 - The popover is vertically centered relative to the rail by default (absolute child of a centered parent); if it overflows the pane on short conversations that's acceptable for v1.
 - `styles.root` uses `pointerEvents="box-none"` so the empty vertical band doesn't steal clicks from messages.
 
-- [ ] **Step 2: Typecheck and lint**
+- [x] **Step 2: Typecheck and lint**
 
 Run: `npm run typecheck && npm run lint`
 Expected: PASS.
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 npm run format
@@ -686,7 +686,7 @@ git commit -m "feat(app): add conversation nav rail web component"
 - Modify: `packages/app/src/i18n/resources/en.ts` (inside the `agentStream` object, ~line 169)
 - Modify: the same `agentStream` object in `ar.ts`, `es.ts`, `fr.ts`, `ja.ts`, `pt-BR.ts`, `ru.ts`, `zh-CN.ts`
 
-- [ ] **Step 1: Add the key.** In each file, add a `navRail` object inside `agentStream` (after `scrollToBottom`):
+- [x] **Step 1: Add the key.** In each file, add a `navRail` object inside `agentStream` (after `scrollToBottom`):
 
 | File       | Value                                                    |
 | ---------- | -------------------------------------------------------- |
@@ -699,7 +699,7 @@ git commit -m "feat(app): add conversation nav rail web component"
 | `ru.ts`    | `navRail: { label: "Навигация по беседе" },`             |
 | `ar.ts`    | `navRail: { label: "التنقل في المحادثة" },`              |
 
-- [ ] **Step 2: Typecheck, lint, commit**
+- [x] **Step 2: Typecheck, lint, commit**
 
 ```bash
 npm run typecheck && npm run lint
@@ -712,12 +712,12 @@ git commit -m "feat(app): add nav rail i18n labels"
 
 ### Task 6: Full verification
 
-- [ ] **Step 1: Run the unit tests**
+- [x] **Step 1: Run the unit tests**
 
 Run: `cd packages/app && npx vitest run src/agent-stream/nav-rail-model.test.ts --bail=1`
 Expected: PASS.
 
-- [ ] **Step 2: Run the adjacent existing suites** (files this work touches):
+- [x] **Step 2: Run the adjacent existing suites** (files this work touches):
 
 ```bash
 cd packages/app && npx vitest run src/agent-stream/strategy-web.test.tsx src/agent-stream/model.test.ts --bail=1 > /tmp/nav-rail-adjacent-tests.txt 2>&1
@@ -726,7 +726,7 @@ tail -20 /tmp/nav-rail-adjacent-tests.txt
 
 Expected: PASS. If `strategy-web.test.tsx` fails on the new `scrollToMessage` handle shape, update the test's handle expectations — do not weaken assertions.
 
-- [ ] **Step 3: Final typecheck + lint from repo root**
+- [x] **Step 3: Final typecheck + lint from repo root**
 
 ```bash
 npm run typecheck && npm run lint
@@ -734,7 +734,7 @@ npm run typecheck && npm run lint
 
 Expected: PASS in all workspaces (rebuild with `npm run build:server` first if cross-package declarations are stale).
 
-- [ ] **Step 4: Report done.** Manual QA (hover popover, tick click, virtualized-history jump, active-tick highlight, split view isolation) happens in review with the web dev server — not part of this plan's automated steps.
+- [x] **Step 4: Report done.** Manual QA (hover popover, tick click, virtualized-history jump, active-tick highlight, split view isolation) happens in review with the web dev server — not part of this plan's automated steps.
 
 ---
 
