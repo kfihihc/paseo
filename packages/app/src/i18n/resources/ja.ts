@@ -171,6 +171,7 @@ export const ja: TranslationResources = {
   agentStream: {
     empty: "このエージェントとチャットを始めましょう...",
     scrollToBottom: "下にスクロール",
+    navRail: { label: "会話ナビゲーション" },
     permission: {
       plan: "プラン",
       required: "権限が必要です",

@@ -171,6 +171,7 @@ export const ar: TranslationResources = {
   agentStream: {
     empty: "ابدأ الدردشة مع هذا الوكيل...",
     scrollToBottom: "قم بالتمرير إلى الأسفل",
+    navRail: { label: "التنقل في المحادثة" },
     permission: {
       plan: "يخطط",
       required: "الإذن مطلوب",

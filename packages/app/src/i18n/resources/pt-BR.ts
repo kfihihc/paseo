@@ -171,6 +171,7 @@ export const ptBR: TranslationResources = {
   agentStream: {
     empty: "Comece a conversar com este agente...",
     scrollToBottom: "Rolar para o fim",
+    navRail: { label: "Navegação da conversa" },
     permission: {
       plan: "Plano",
       required: "Permissão necessária",

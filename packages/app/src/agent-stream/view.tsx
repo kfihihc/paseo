@@ -97,6 +97,8 @@ import type { WorkspaceComposerAttachment } from "@/attachments/types";
 import type { WorkspaceDraftTabSetup, WorkspaceTabTarget } from "@/stores/workspace-tabs-store";
 import { toErrorMessage } from "@/utils/error-messages";
 import { useWorkspaceDraftSubmissionStore } from "@/stores/workspace-draft-submission-store";
+import { ConversationNavRail } from "./conversation-nav-rail";
+import { collectNavRailEntries } from "./nav-rail-model";
 
 const userMessageDataCarrierStyle = { display: "contents" } satisfies React.CSSProperties;
 
@@ -225,6 +227,7 @@ function renderLiveHeadStreamItem(input: {
 export interface AgentStreamViewHandle {
   scrollToBottom(reason?: BottomAnchorLocalRequest["reason"]): void;
   prepareForViewportChange(): void;
+  scrollToMessage(messageId: string): void;
 }
 
 export interface AgentStreamViewProps {
@@ -554,12 +557,18 @@ const AgentStreamViewComponent = forwardRef<AgentStreamViewHandle, AgentStreamVi
         prepareForViewportChange() {
           viewportRef.current?.prepareForViewportChange();
         },
+        scrollToMessage(messageId: string) {
+          viewportRef.current?.scrollToMessage(messageId);
+        },
       }),
       [],
     );
 
     const scrollToBottom = useCallback(() => {
       viewportRef.current?.scrollToBottom("jump-to-bottom");
+    }, []);
+    const handleNavRailJump = useCallback((messageId: string) => {
+      viewportRef.current?.scrollToMessage(messageId);
     }, []);
 
     const setInlineDetailsExpanded = useCallback(
@@ -803,6 +812,10 @@ const AgentStreamViewComponent = forwardRef<AgentStreamViewHandle, AgentStreamVi
         },
       };
     }, [baseRenderModel, pendingPermissionsNode, turnFooterNode]);
+    const navRailEntries = useMemo(
+      () => collectNavRailEntries(renderModel.segments),
+      [renderModel.segments],
+    );
 
     const emptyStateStyle = useMemo(() => [stylesheet.emptyState, stylesheet.contentWrapper], []);
     const listEmptyComponent = useMemo(
@@ -930,6 +943,7 @@ const AgentStreamViewComponent = forwardRef<AgentStreamViewHandle, AgentStreamVi
               </View>
             </Animated.View>
           )}
+          <ConversationNavRail entries={navRailEntries} onJumpToMessage={handleNavRailJump} />
         </View>
       </ToolCallSheetProvider>
     );

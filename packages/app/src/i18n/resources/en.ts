@@ -169,6 +169,7 @@ export const en = {
   agentStream: {
     empty: "Start chatting with this agent...",
     scrollToBottom: "Scroll to bottom",
+    navRail: { label: "Conversation navigation" },
     permission: {
       plan: "Plan",
       required: "Permission Required",

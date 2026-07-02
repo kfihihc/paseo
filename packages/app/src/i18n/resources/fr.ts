@@ -172,6 +172,7 @@ export const fr: TranslationResources = {
   agentStream: {
     empty: "Commencez à discuter avec cet agent...",
     scrollToBottom: "Faire défiler vers le bas",
+    navRail: { label: "Navigation dans la conversation" },
     permission: {
       plan: "Plan",
       required: "Autorisation requise",
