@@ -55,10 +55,10 @@ Scrolling up away from the bottom already disengages follow-output via the exist
 
 ## Interaction details
 
-- **Rail ticks:** one horizontal tick per user message. If the tick stack exceeds the available rail height, compress spacing down to a 4px minimum; the popover always lists everything, so the rail never needs its own overflow UI.
-- **Active tick:** the tick for the last user message whose top is at or above the viewport top is highlighted. Computed in the existing scroll handler from virtualizer measurements (virtualized segment) and `offsetTop` (mounted segment).
-- **Hover expansion:** strictly follows `docs/hover.md` — hover state on a plain `View` with `onPointerEnter`/`onPointerLeave`; the popover is bridged across the gap with `useHoverSafeZone` and rendered through a Portal (copy the shape of `components/workspace-hover-card.tsx`).
-- **Popover:** scrollable list of all user prompts, one line each, truncated to ~60 characters, current item highlighted, click jumps. Popover visibility is gated on pane focus per `docs/floating-panels.md` lifecycle rules so it cannot linger after a tab switch.
+- **Rail ticks:** one horizontal tick per user message, up to the most recent 30; beyond that the rail shows the latest 30 ticks and the popover remains the complete list, so the rail never needs its own overflow UI.
+- **Active tick:** the tick for the last user message whose top is at or above the viewport top is highlighted. The rail owns this: it attaches a scroll listener to its own pane's scroll container (located by parent-scoped DOM query, so split-view panes don't cross-talk) and reads `data-messageid`-tagged user rows' positions. Rows scrolled out of the virtualizer window keep the last known highlight.
+- **Hover expansion:** strictly follows `docs/hover.md` — hover state on a plain `View` with `onPointerEnter`/`onPointerLeave`; the popover is bridged across the gap with `useHoverSafeZone` (copy the open/close shape of `components/workspace-hover-card.tsx`).
+- **Popover:** rendered inline as an absolutely positioned sibling within the chat pane (no Portal — it never needs to escape the pane's bounds on web, and it unmounts with the pane so no lifecycle gating is required). Scrollable list of all user prompts, one line each, current item highlighted, click jumps and closes.
 - **Clicking a tick** jumps directly without opening the popover.
 - **i18n:** one accessibility label (e.g. `agentStream.navRail.label`) added to all 8 language resource files.
 
