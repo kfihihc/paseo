@@ -37,6 +37,8 @@ import {
 } from "./html-ish";
 import { resolveInlineImageSize, type InlineImageDimensions } from "./inline-image-size";
 import { groupMarkdownParts, type MarkdownPartGroup } from "./part-groups";
+import { getMermaidFenceDefinition } from "./mermaid-fence";
+import { MermaidDiagram } from "./mermaid-diagram";
 
 export type MarkdownStyles = Record<string, TextStyle & ViewStyle & { [key: string]: unknown }>;
 
@@ -591,15 +593,25 @@ export function createSharedMarkdownRules(): RenderRules {
       _parent: ASTNode[],
       styles: MarkdownStyles,
       inheritedStyles: TextStyle = {},
-    ) => (
-      <HighlightedCodeBlock
-        key={node.key}
-        code={node.content}
-        language={node.sourceInfo}
-        inheritedStyles={inheritedStyles}
-        textStyle={styles.fence}
-      />
-    ),
+    ) => {
+      const mermaidDefinition = getMermaidFenceDefinition({
+        sourceInfo: node.sourceInfo,
+        content: node.content,
+      });
+      if (mermaidDefinition !== null) {
+        return <MermaidDiagram key={node.key} definition={mermaidDefinition} />;
+      }
+
+      return (
+        <HighlightedCodeBlock
+          key={node.key}
+          code={node.content}
+          language={node.sourceInfo}
+          inheritedStyles={inheritedStyles}
+          textStyle={styles.fence}
+        />
+      );
+    },
     code_inline: (
       node: ASTNode,
       _children: ReactNode[],

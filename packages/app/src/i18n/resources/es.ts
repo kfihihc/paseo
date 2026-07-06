@@ -38,6 +38,7 @@ export const es: TranslationResources = {
       daemonClientDisconnected: "El clienteDaemonestá desconectado",
       noFileFound: "No se encontró ningún archivo para{{token}}",
       unexpectedDictationError: "Se produjo un error inesperado al manejar el dictado.",
+      unableToRenderMermaid: "No se pudo renderizar el diagrama Mermaid",
     },
     connectionStatus: {
       online: "En línea",

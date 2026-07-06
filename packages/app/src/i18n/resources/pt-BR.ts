@@ -38,6 +38,7 @@ export const ptBR: TranslationResources = {
       daemonClientDisconnected: "O cliente do daemon está desconectado",
       noFileFound: "Nenhum arquivo encontrado para {{token}}",
       unexpectedDictationError: "Ocorreu um erro inesperado ao processar o ditado.",
+      unableToRenderMermaid: "Não foi possível renderizar o diagrama Mermaid",
     },
     connectionStatus: {
       online: "Online",

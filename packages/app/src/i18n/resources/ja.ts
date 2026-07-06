@@ -38,6 +38,7 @@ export const ja: TranslationResources = {
       daemonClientDisconnected: "デーモンクライアントが切断されています",
       noFileFound: "{{token}}のファイルが見つかりません",
       unexpectedDictationError: "音声入力処理中に予期しないエラーが発生しました。",
+      unableToRenderMermaid: "Mermaid 図をレンダリングできません",
     },
     connectionStatus: {
       online: "オンライン",

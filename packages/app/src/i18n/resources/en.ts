@@ -36,6 +36,7 @@ export const en = {
       daemonClientDisconnected: "Daemon client is disconnected",
       noFileFound: "No file found for {{token}}",
       unexpectedDictationError: "An unexpected error occurred while handling dictation.",
+      unableToRenderMermaid: "Unable to render Mermaid diagram",
     },
     connectionStatus: {
       online: "Online",

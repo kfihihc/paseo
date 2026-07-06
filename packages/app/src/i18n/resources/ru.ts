@@ -38,6 +38,7 @@ export const ru: TranslationResources = {
       daemonClientDisconnected: "Клиент Daemon отключен",
       noFileFound: "Файл для{{token}}не найден",
       unexpectedDictationError: "При обработке диктовки произошла непредвиденная ошибка.",
+      unableToRenderMermaid: "Не удалось отобразить диаграмму Mermaid",
     },
     connectionStatus: {
       online: "Онлайн",

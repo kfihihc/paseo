@@ -38,6 +38,7 @@ export const zhCN: TranslationResources = {
       daemonClientDisconnected: "Daemon client 已断开连接",
       noFileFound: "未找到 {{token}} 对应的文件",
       unexpectedDictationError: "处理听写时发生意外错误。",
+      unableToRenderMermaid: "无法渲染 Mermaid 图表",
     },
     connectionStatus: {
       online: "在线",

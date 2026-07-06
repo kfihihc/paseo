@@ -39,6 +39,7 @@ export const fr: TranslationResources = {
       noFileFound: "Aucun fichier trouvé pour{{token}}",
       unexpectedDictationError:
         "Une erreur inattendue s'est produite lors du traitement de la dictée.",
+      unableToRenderMermaid: "Impossible d'afficher le diagramme Mermaid",
     },
     connectionStatus: {
       online: "En ligne",
